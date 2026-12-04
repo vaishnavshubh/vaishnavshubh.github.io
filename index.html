@@ -261,7 +261,7 @@ const PROJ = [
  ['Data engineering','Automated job-market data pipeline',
   'A scheduled Cloud Run job that pulls postings from public applicant-tracking-system APIs (Greenhouse, Lever, Ashby, Workday) several times a day, filters and de-duplicates them into Google Sheets, mirrors them to BigQuery, scores new postings with Gemini, logs failing sources for review and emails a digest when something new arrives.',
   ['Python','Cloud Run','Cloud Scheduler','BigQuery','Google Sheets API','Gemini'],
-  []],
+  [['Case study','job-market-pipeline/']]],
  ['LLM application','FinLit: a financial-literacy chatbot',
   'A chatbot that walks early-career professionals through budgeting, credit, retirement accounts and student loans. It keeps the language model and the rules apart: one model call extracts facts from each message, plain code tracks the conversation\'s phases and checks the data, and retrieval grounds the final plan in curated material.',
   ['Python','LLM','RAG','LangChain','Streamlit'],
