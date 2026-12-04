@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports Analytics: Purdue Softball (NCAA Division I) · Shubh Vaishnav</title>
+<meta name="description" content="Case study: an automated analytics platform for an NCAA Division I softball program, used to scout players from 400+ universities and build game plans against opponents. Trackman, Rapsodo and HitTrax data unified in BigQuery, a Shiny dashboard on Cloud Run, pitch-level ML and one-page scouting reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a portfolio case study a recruiter skims in 60 seconds and an engineer reads in 10 minutes
+   IDEA a scouting card: black field, old-gold chalk lines, numbered sheets like a scouting binder
+   COLOUR white sheet, ink, black field, Boilermaker gold accents (old gold fills, aged gold for text), steel greys
+   TYPE Archivo (jersey lettering) + Inter
+   LAYOUT title block with impact figures; phase route full width; numbered sheets below; stacks under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f11);--ink:light-dark(#121316,#ecebe6);--mute:light-dark(#555960,#a4a7ae);--rule:light-dark(#dedcd4,#2c2d31);--panel:light-dark(#f6f4ee,#16171a);--field:#0b0b0c;--fieldink:#ece3cf;--chalk:rgba(207,185,145,.16);--gold:#cfb991;--rush:#daaa00;--acc:light-dark(#8e6f3e,#ddb945);--s1:light-dark(#555960,#9ea2aa);--good:light-dark(#0a7a24,#3cc25a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;text-wrap:balance}
+h3{font-size:20px;font-weight:700;margin:26px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--acc)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+code{font:13.5px "JetBrains Mono",ui-monospace,monospace;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:12px}}
+
+/* hero */
+.hero{background:var(--field);color:var(--fieldink);background-image:linear-gradient(var(--chalk) 1px,transparent 1px),linear-gradient(90deg,var(--chalk) 1px,transparent 1px);background-size:32px 32px;border-bottom:6px solid var(--gold)}
+.tb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:end;border:2px solid rgba(207,185,145,.6);padding:22px}
+.who{font-size:15px;color:#d9d3c3;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.who b{color:#fff;font-weight:600}
+.who a{color:var(--gold)}
+.tb h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;color:#fff}
+.tb h1 span{color:var(--gold)}
+.tb p{color:#d9d3c3;margin:12px 0 0;font-size:17px}
+.facts{border-left:1px solid rgba(207,185,145,.45)}
+.facts h4{margin:0;padding:6px 14px;font:600 13px Inter,sans-serif;color:#111;background:var(--gold)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fg div{padding:10px 14px;border-bottom:1px solid rgba(207,185,145,.28)}
+.fg b{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 Archivo,sans-serif;color:#fff;white-space:nowrap}
+.fg span{font-size:13px;color:#cfc8b6}
+.route{margin-top:22px;border:2px solid rgba(207,185,145,.6);border-top:0;padding:18px 22px 22px}
+.route .gh{font-size:14px;color:#d9d3c3;margin-bottom:14px}
+.stations{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.stations::before{content:"";position:absolute;left:5%;right:5%;top:17px;height:6px;background:var(--gold);border-radius:3px}
+.st{position:relative;text-align:center;text-decoration:none;color:#fff;display:grid;justify-items:center;gap:8px;padding-bottom:4px}
+.st i{width:40px;height:40px;border-radius:50%;background:#fff;border:6px solid var(--gold);display:grid;place-items:center;font:800 14px Archivo,sans-serif;color:#111;font-style:normal;z-index:1;transition:transform .2s}
+.st.mine i{background:var(--rush);border-color:#fff}
+.st:hover i,.st:focus-visible i{transform:scale(1.12)}
+.st b{font:700 14px/1.2 Archivo,sans-serif}
+.st span{font-size:12.5px;color:#cfc8b6;line-height:1.35}
+.rkey{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:#cfc8b6}
+.rkey i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+@media(max-width:900px){.tb{grid-template-columns:minmax(0,1fr)}.facts{border-left:0;border-top:1px solid rgba(207,185,145,.45)}}
+@media(max-width:760px){.stations{grid-template-columns:minmax(0,1fr);gap:10px}.stations::before{left:17px;right:auto;top:20px;bottom:20px;width:6px;height:auto}.st{grid-template-columns:40px minmax(0,1fr);text-align:left;justify-items:start;column-gap:12px;align-items:center}.st i{grid-row:span 2}.route{padding:14px}.tb{padding:16px}}
+
+/* sheets */
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);white-space:nowrap}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel)}
+@media(max-width:900px){.nav{position:static}}
+.sheet{border-top:1px solid var(--rule)}
+.sheet:nth-of-type(even){background:var(--panel)}
+.shead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-bottom:18px}
+.sno{font:800 15px/1 Archivo,sans-serif;color:var(--gold);background:#111;padding:10px 12px;border-radius:4px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.cols,.cols3{grid-template-columns:minmax(0,1fr)}}
+.why{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:14px 0}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:16px}
+.sheet:nth-of-type(odd) .card{background:var(--panel)}
+.card h4{margin:0 0 6px;font:700 17px Archivo,sans-serif}
+.card p{font-size:15px;margin:0}
+ul{padding-left:1.25em;margin:0 0 12px}
+li{margin:4px 0;max-width:72ch}
+.note{font-size:14px;color:var(--mute)}
+.team{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;border:2px solid var(--gold);border-radius:8px;padding:14px 16px;background:color-mix(in srgb,var(--gold) 10%,var(--bg))}
+.team b.tag{font:800 13px Archivo,sans-serif;color:#111;background:var(--gold);padding:6px 10px;border-radius:4px;white-space:nowrap}
+.team p{margin:0;max-width:none}
+.tech{background:var(--panel);border-radius:6px;padding:10px 12px;font-size:14.5px;margin-top:10px}
+.sheet:nth-of-type(even) .tech{background:var(--bg)}
+.tech b{font-weight:600}
+.mine-tag{display:inline-block;font:700 12px Inter,sans-serif;color:#111;background:var(--rush);padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+
+/* problem */
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:12px 0}
+.strip div{background:#111;color:#fff;padding:14px}
+.strip div:last-child{background:var(--gold);color:#111}
+.strip b{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 Archivo,sans-serif}
+.strip span{font-size:13.5px;color:inherit;opacity:.85}
+@media(max-width:700px){.strip{grid-template-columns:minmax(0,1fr)}}
+.src{display:grid;gap:10px;margin-top:12px}
+.srow{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:12px;border:1px solid var(--rule);border-radius:6px;padding:10px 12px;background:var(--bg)}
+.srow b{font:700 15px Archivo,sans-serif}
+.srow span{font-size:14px;color:var(--mute)}
+.srow .w{display:inline-block;font:600 12px Inter,sans-serif;padding:1px 8px;border-radius:10px;margin-right:6px;background:color-mix(in srgb,var(--gold) 30%,transparent);color:var(--ink)}
+
+/* phases */
+.phase{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) minmax(0,1fr);gap:16px 28px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.phase:last-child{border-bottom:0}
+.phase h3{margin:0;font-size:19px}
+.phase .k{font:700 13px Inter,sans-serif;color:var(--acc);margin-bottom:4px}
+.phase p{margin:0 0 8px;font-size:15.5px}
+.phase .tech{margin-top:0}
+@media(max-width:900px){.phase{grid-template-columns:minmax(0,1fr)}}
+
+/* architecture */
+.stackg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:14px 0}
+.lane{position:relative;display:grid;gap:8px;align-content:start}
+.lane h4{margin:0;font:700 14px Archivo,sans-serif;color:var(--gold);background:#111;padding:8px 10px;border-radius:4px}
+.lane:not(:last-child)::after{content:"";position:absolute;right:-12px;top:12px;border:7px solid transparent;border-left:9px solid var(--gold)}
+.box{border:1px solid var(--rule);border-radius:6px;padding:8px 10px;background:var(--bg);font-size:14px;border-left:4px solid var(--s1)}
+.box.mine{border-left-color:var(--rush)}
+.box b{display:block;font-size:14.5px}
+.box span{color:var(--mute);font-size:13px}
+.keyl{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;margin-top:6px}
+.keyl i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px}
+@media(max-width:900px){.stackg{grid-template-columns:minmax(0,1fr)}.lane:not(:last-child)::after{right:auto;left:16px;top:auto;bottom:-14px;border:8px solid transparent;border-top:9px solid var(--gold)}}
+
+/* layers diagram */
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 6px}
+.layer{border:1px solid var(--rule);border-radius:8px;padding:14px;background:var(--bg);position:relative}
+.layer:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:44%;font:800 18px Archivo,sans-serif;color:var(--acc)}
+.layer h4{margin:0 0 2px;font:700 16px Archivo,sans-serif}
+.layer .lk{font:600 12.5px Inter,sans-serif;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.layer ul{margin:8px 0 0;font-size:14px}
+.layer code{font-size:12.5px}
+@media(max-width:860px){.layers{grid-template-columns:minmax(0,1fr)}.layer:not(:last-child)::after{content:"↓";right:auto;left:20px;top:auto;bottom:-22px}}
+
+/* product */
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:960px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat .card{display:grid;gap:8px;align-content:start;border-top:4px solid var(--gold)}
+.feat .card .q{font-size:14px;color:var(--mute);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--rule);background:var(--bg);border-radius:14px;padding:3px 10px;font-size:13px}
+.sheet:nth-of-type(odd) .chips span{background:var(--panel)}
+.kgrp{margin-top:16px}
+.kgrp h4{margin:0 0 8px;font:700 15px Archivo,sans-serif}
+.rules{display:grid;gap:6px;margin-top:10px}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,10em);gap:12px;align-items:center;font-size:14.5px;border-bottom:1px dashed var(--rule);padding:6px 0}
+.rule b{justify-self:end;font:600 13px Inter,sans-serif;background:#111;color:var(--gold);padding:3px 10px;border-radius:10px;white-space:nowrap}
+
+/* model */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpis div{border:1px solid var(--rule);border-radius:6px;padding:10px 12px;background:var(--bg)}
+.kpis b{display:block;font:800 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.kpis span{font-size:13px;color:var(--mute)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:16px 0 0}
+.flow div{background:var(--bg);border:1px solid var(--rule);padding:10px;font-size:14px}
+.flow b{display:block;font:700 14.5px Archivo,sans-serif;margin-bottom:4px;color:var(--acc)}
+@media(max-width:800px){.flow{grid-template-columns:minmax(0,1fr)}}
+
+/* impact */
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.big{grid-template-columns:minmax(0,1fr)}}
+.big div{border:1px solid var(--rule);border-top:6px solid var(--gold);border-radius:6px;padding:14px;background:var(--bg)}
+.big b{display:block;font:800 clamp(28px,3.6vw,40px)/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--acc)}
+.big span{font-size:14px;color:var(--mute)}
+
+/* footer */
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.skills span{border:1px solid var(--rule);background:var(--bg);border-radius:16px;padding:5px 12px;font-size:14px}
+.foot{background:var(--field);color:#d9d3c3;border-top:6px solid var(--gold)}
+.foot a{color:var(--gold)}
+.foot h2{color:#fff}
+.contact{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;font-size:16px}
+a:focus-visible{outline:3px solid var(--rush);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div class="tb">
+   <div>
+    <div class="who"><b>Shubh Vaishnav</b><a href="https://www.linkedin.com/in/shubh-vaishnav/">LinkedIn</a><a href="https://github.com/vaishnavshubh">GitHub</a><a href="https://shubhvaishnav.vercel.app">Portfolio</a><a href="mailto:shubh.vaishnav.sv@gmail.com">shubh.vaishnav.sv@gmail.com</a></div>
+    <h1>Sports Analytics: Purdue Softball <span>(NCAA Division I)</span></h1>
+    <p>An automated analytics platform for a Division I softball program. It pulls game and practice data from three tracking systems into one cloud warehouse and turns it into a dashboard, pitch-level predictions and one-page scouting reports. Coaches use it at practices and games to develop their own players, scout players from 400+ universities and build game plans against opponents.</p>
+   </div>
+   <div class="facts">
+    <h4>Impact</h4>
+    <div class="fg">
+     <div><b>20+ hrs</b><span>of manual data prep removed every week</span></div>
+     <div><b>400+</b><span>universities' players available to analyze and scout</span></div>
+     <div><b>Full staff</b><span>coaches and Director of Player Development, at practices and games</span></div>
+     <div><b>0.93 / 0.86</b><span>ROC-AUC for strike / whiff prediction</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="route" aria-label="Project stages">
+   <div class="gh">How the platform works, stage by stage (select a stage to jump to it)</div>
+   <div class="stations" id="stations"></div>
+   <div class="rkey"><span><i style="background:#fff;border:3px solid var(--gold)"></i>Team stage</span><span><i style="background:var(--rush)"></i>Stage I owned</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+
+<section class="sheet band" id="summary"><div class="wrap">
+ <div class="team"><b class="tag">Team project</b><p><b>Built with a team of five analysts.</b> This page walks through the whole system so you can see how the pieces fit. The stages I owned, the ingestion pipeline, the SQL and Python transformations and the deployment, are marked <span class="mine-tag" style="margin-left:0">My work</span>. The dashboard holds confidential player data, so it isn't public and no player data appears on this page.</p></div>
+ <div class="shead" style="margin-top:28px"><span class="sno">01</span><div><h2>The project in 30 seconds</h2></div></div>
+ <div class="cols3">
+  <div class="card"><h4>The problem</h4><p>The program tracked every pitch and swing with three systems: Trackman in games, Rapsodo for pitching in practice and HitTrax for hitting in practice. Each exported its own files in its own format. Getting answers meant downloading, cleaning and combining those files by hand every week.</p></div>
+  <div class="card"><h4>What we built</h4><p>A cloud pipeline that lands all three sources in BigQuery and standardizes them into one pitch-level table. On top of it, a Shiny dashboard with pitcher and batter profiles, matchup comparison, machine-learning pitch recommendations and one-page PDF scouting reports, deployed on Google Cloud Run.</p></div>
+  <div class="card"><h4>The result</h4><p>The manual data preparation, more than 20 hours every week, disappeared: new sessions flow into the dashboard automatically. The full coaching staff and the Director of Player Development used it at practices and games to prepare pitchers, track player development, scout players from more than 400 universities and build game strategies from opposing teams' data.</p></div>
+ </div>
+ <h3>My role: data ingestion, transformation and deployment</h3>
+ <div class="cols">
+  <ul>
+   <li>Built the ingestion pipeline that brings Trackman, Rapsodo and HitTrax data into BigQuery</li>
+   <li>Designed the warehouse in BigQuery: one staging table per tracking system, feeding a curated, pitch-level table the whole app reads from</li>
+   <li>Wrote the SQL that standardizes the three vendors' exports (column names, data types and date formats) into one schema</li>
+   <li>Wrote the Python (pandas) transformations that clean each source, compute the metrics and label every session as a game, scrimmage, bullpen or batting practice</li>
+  </ul>
+  <ul>
+   <li>Automated loading so new sessions reach the dashboard with no manual steps, removing 20+ hours of weekly prep</li>
+   <li>Rewired the dashboard from local CSV files to BigQuery, with date-range queries and caching so it loads only what a coach asks for</li>
+   <li>Containerized the app with Docker and deployed it to Google Cloud Run, using a service account to reach BigQuery so no credential files ship in the image</li>
+   <li>Documented the pipeline and deployment so the next analyst can maintain it</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="sheet band" id="problem"><div class="wrap">
+ <div class="shead"><span class="sno">02</span><div><h2>Three tracking systems, three formats, and hours of manual work to combine them</h2></div></div>
+ <div class="cols">
+  <div>
+   <p>Modern college softball runs on tracking data. Every pitch has a velocity, spin rate, movement and location; every ball in play has an exit velocity and launch angle. The program already collected all of it. The problem was getting it into one place, in one shape, fast enough to use.</p>
+   <p>Before this project, someone had to export files from each system after every session, fix column names and dates by hand, and load the result into a dashboard. That took more than 20 hours a week, and coaches often got the numbers after the moment to act on them had passed.</p>
+   <div class="strip"><div><b>3</b><span>separate tracking systems</span></div><div><b>2</b><span>settings (games and practice) kept in different tools</span></div><div><b>20+ hrs</b><span>of manual prep every week</span></div></div>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Where the data came from</h3>
+   <div class="src">
+    <div class="srow"><b>Trackman</b><div><span class="w">Games</span><span>Pitch-by-pitch tracking in games: velocity, spin, movement, release, plate location, pitch result, exit velocity and launch angle. Includes opponents.</span></div></div>
+    <div class="srow"><b>Rapsodo</b><div><span class="w">Practice</span><span>Pitching sessions in practice and bullpens: velocity, spin, break and release, with its own column names and date format.</span></div></div>
+    <div class="srow"><b>HitTrax</b><div><span class="w">Practice</span><span>Hitting sessions in practice: exit velocity, launch angle, distance and batting results per player, in a third format again.</span></div></div>
+   </div>
+   <div class="why"><b>Why it was harder than it looks.</b> The same measurement had different names in each system (Rapsodo's "Total Spin" is Trackman's "SpinRate"), dates came in three formats, and files didn't say whether a session was a game, a scrimmage, a bullpen or batting practice. Mixing those up makes every average wrong.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sheet band" id="approach"><div class="wrap">
+ <div class="shead"><span class="sno">03</span><div><h2>How it works: eight stages from a coach's question to a report in hand</h2></div></div>
+ <p class="note">Each stage has a plain-English summary and, beside it, the technical detail.</p>
+ <div id="phases"></div>
+</div></section>
+
+<section class="sheet band" id="architecture"><div class="wrap">
+ <div class="shead"><span class="sno">04</span><div><h2>Architecture: BigQuery as the single source of truth, Shiny on Cloud Run on top</h2></div></div>
+ <h3 style="margin-top:0">The data layers <span class="mine-tag">My work</span></h3>
+ <p>The warehouse has two layers. Raw exports land untouched in staging, so nothing is lost and any fix can be replayed. A curated layer then standardizes everything into the one table the app reads.</p>
+ <div class="layers">
+  <div class="layer"><div class="lk">Sources</div><h4>Vendor exports</h4><ul><li>Trackman game files</li><li>Rapsodo practice pitching</li><li>HitTrax practice hitting</li></ul></div>
+  <div class="layer"><div class="lk">Staging · <code>stg_softball</code></div><h4>One table per source</h4><ul><li><code>stg_trackman</code></li><li><code>stg_rapsodo</code></li><li><code>stg_hittrax</code></li></ul><p class="note" style="margin:8px 0 0">Vendor columns kept as delivered</p></div>
+  <div class="layer"><div class="lk">Curated · <code>cur_softball</code></div><h4>One pitch-level table</h4><ul><li><code>cur_pitch_unified</code></li><li>One schema, typed columns, parsed dates</li><li>What the dashboard and models read</li></ul></div>
+ </div>
+ <h3>Tech stack</h3>
+ <div class="stackg" id="stackg"></div>
+ <div class="keyl"><span><i style="background:var(--rush)"></i>Stage I owned</span><span><i style="background:var(--s1)"></i>Built by the team</span></div>
+ <h3>Why these choices</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Choice</th><th>Reason</th></tr></thead><tbody id="whyrows"></tbody></table></div>
+</div></section>
+
+<section class="sheet band" id="product"><div class="wrap">
+ <div class="shead"><span class="sno">05</span><div><h2>What the coaching staff get: answers to the questions they ask every week</h2></div></div>
+ <p>Each view answers a question the staff raised in planning meetings, and every view can be filtered by season, date range, data source, team, session type, player and handedness.</p>
+ <div class="feat" id="feat"></div>
+ <div class="cols" style="margin-top:24px">
+  <div>
+   <h3 style="margin-top:0">Core KPIs</h3>
+   <div id="kpigroups"></div>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Telling a game from a bullpen, automatically</h3>
+   <p>Files don't say what kind of session they are, so the app works it out from the data and records the reason with every row. That lets a coach compare game performance against practice without hand-labelling anything.</p>
+   <div class="rules" id="rules"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sheet band" id="models"><div class="wrap">
+ <div class="shead"><span class="sno">06</span><div><h2>Pitch-level predictions: which pitch gets a strike, and which one gets a swing and miss</h2></div></div>
+ <div class="cols">
+  <div>
+   <p><b>In plain terms:</b> for a selected pitcher, the Prediction tab scores each pitch she throws on two questions: how likely it is to be a strike, and how likely it is to get a swing and miss. It then names her most reliable pitch to get ahead in the count and her best put-away pitch with two strikes, with notes on when to use each.</p>
+   <p>The models learn from the whole league's Trackman data, not just one pitcher's, so even a pitcher with few tracked pitches gets a sensible recommendation.</p>
+   <div class="kpis">
+    <div><b>0.93</b><span>ROC-AUC, strike model</span></div>
+    <div><b>0.95</b><span>PR-AUC, strike model</span></div>
+    <div><b>0.86</b><span>ROC-AUC, whiff model</span></div>
+    <div><b>0.39</b><span>PR-AUC, whiff model (swings and misses are rare, so this is well above chance)</span></div>
+   </div>
+   <p class="note" style="margin-top:10px">Measured on a 20% held-out validation split of league-wide Trackman pitches.</p>
+  </div>
+  <div>
+   <p><b>For the technical reader:</b> each target is a separate histogram-based gradient-boosted classifier (scikit-learn) with isotonic calibration, so the probabilities can be read as real rates. Features cover pitch shape and velocity, plate location, count state, the previous pitch and its velocity change, zone flags (in zone, upper, inner), platoon matchup, and batter and pitcher tendencies smoothed toward league averages so small samples don't swing the result. Training can be filtered by batter side.</p>
+   <div class="scroll"><table><thead><tr><th>Model</th><th class="n">ROC-AUC</th><th class="n">PR-AUC</th><th class="n">Log-loss</th></tr></thead><tbody><tr><td>Strike probability</td><td class="n">0.93</td><td class="n">0.95</td><td class="n">0.33</td></tr><tr><td>Whiff probability</td><td class="n">0.86</td><td class="n">0.39</td><td class="n">0.21</td></tr></tbody></table></div>
+   <div class="why"><b>Guardrails.</b> The models only train when there are enough league pitches and enough examples of each outcome. When the data is too thin, the tab falls back to plain descriptive rates and says so on screen, instead of showing a confident number it can't back up.</div>
+  </div>
+ </div>
+ <div class="flow">
+  <div><b>1 · Train</b>League Trackman pitches, filtered by batter side</div>
+  <div><b>2 · Calibrate</b>Isotonic calibration on held-out data</div>
+  <div><b>3 · Profile</b>The pitcher's typical shape for each pitch type</div>
+  <div><b>4 · Recommend</b>Best pitch to get ahead, best put-away pitch</div>
+ </div>
+</div></section>
+
+<section class="sheet band" id="impact"><div class="wrap">
+ <div class="shead"><span class="sno">07</span><div><h2>Impact: the data work disappeared, and coaches could scout 400+ universities and plan for every opponent</h2></div></div>
+ <div class="big">
+  <div><b>20+ hrs</b><span>of manual export, cleaning and loading removed every week by the automated pipeline</span></div>
+  <div><b>Full staff</b><span>all coaches and the Director of Player Development used it at practices and games</span></div>
+  <div><b>400+</b><span>universities' players analyzed for opponent game plans and player scouting</span></div>
+  <div><b>1 place</b><span>for game and practice data from Trackman, Rapsodo and HitTrax</span></div>
+ </div>
+ <div class="cols" style="margin-top:20px">
+  <div>
+   <h3 style="margin-top:0">How the staff used it</h3>
+   <ul>
+    <li>Preparing pitchers: pitch mix, location and movement, and which pitch to lean on by count</li>
+    <li>Building game strategies: analyzing an opposing team's pitchers and hitters before a series, from pitch mix to the zones where their hitters get out</li>
+    <li>Scouting players for the team: evaluating players from more than 400 universities with the same metrics used for Purdue's own roster</li>
+    <li>Matchup prep: side-by-side comparison of a Purdue hitter and an opposing hitter</li>
+    <li>Tracking development: practice sessions next to game performance for the same player</li>
+    <li>Printing one-page reports for the dugout and for player meetings</li>
+   </ul>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Built to be handed over</h3>
+   <p>A sports program changes analysts every season, so the project ended with a full handoff: a stakeholder document covering the architecture, data flow, every feature and how it maps to the code, a schema guide for the tracking data, a guide to the Prediction tab written for coaches, and the deployment steps for Cloud Run.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="sheet band" id="lessons"><div class="wrap">
+ <div class="shead"><span class="sno">08</span><div><h2>What I learned, and the skills this project shows</h2></div></div>
+ <div class="cols3">
+  <div class="card"><h4>Agree on one schema before building charts</h4><p>Every view became simpler once all three systems spoke the same column names in the warehouse. Fixing names, types and dates once, in SQL, beat patching them in every chart.</p></div>
+  <div class="card"><h4>Keep the raw data</h4><p>Landing exports untouched in staging means a change in a vendor's columns or date format is fixed once in the curated layer and replayed over the history, with nothing lost and no re-exporting.</p></div>
+  <div class="card"><h4>Design for the person who acts</h4><p>Coaches don't want a probability. They want "throw the riseball with two strikes." The best technical choice was the one that ended in a sentence a coach could use in the dugout.</p></div>
+ </div>
+ <h3>Skills demonstrated</h3>
+ <div class="skills" id="skills"></div>
+</div></section>
+
+<footer class="foot band" id="contact"><div class="wrap">
+ <h2>Shubh Vaishnav</h2>
+ <div class="contact"><a href="https://www.linkedin.com/in/shubh-vaishnav/">LinkedIn</a><a href="https://github.com/vaishnavshubh">GitHub</a><a href="https://shubhvaishnav.vercel.app">Portfolio</a><a href="https://vaishnavshubh.github.io">All links</a><a href="mailto:shubh.vaishnav.sv@gmail.com">shubh.vaishnav.sv@gmail.com</a></div>
+ <p style="margin-top:22px;font-size:14px;color:#bdb6a4;max-width:none">Team project for Purdue Softball. The dashboard is deployed for the program's staff only because it contains confidential player data; no player data appears on this page.</p>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+/* stages: id, short name, caption, owned by me */
+const ST = [
+ ['s1','Discover','coach questions',0],['s2','Ingest','3 sources → BigQuery',1],['s3','Standardize','one schema',1],['s4','Classify','game or practice',1],
+ ['s5','Analyze','dashboard, KPIs',0],['s6','Predict','ML pitch picks',0],['s7','Report','one-page PDFs',0],['s8','Deploy','Docker, Cloud Run',1]];
+$('stations').innerHTML = ST.map(([id,b,s,m],i)=>`<a class="st${m?' mine':''}" href="#${id}"><i>${i+1}</i><b>${b}</b><span>${s}</span></a>`).join('');
+$('nav').innerHTML = [['summary','Summary'],['problem','Problem'],['approach','How it works'],['architecture','Architecture'],['product','Dashboard'],['models','Predictions'],['impact','Impact'],['lessons','Lessons'],['contact','Contact']].map(([i,n])=>`<a href="#${i}">${n}</a>`).join('');
+
+const PHASES = [
+ ['s1','Discover the questions',0,'Met regularly with the Director of Player Development and the coaching staff to learn which decisions the data should support: preparing pitchers, scouting opponents, tracking development and printing reports for game day.','Requirements captured as views and KPIs per question; a running feedback loop with the primary stakeholder after each release; meeting notes kept with the code.'],
+ ['s2','Bring every source into the cloud',1,'Each tracking system\'s exports land in Google BigQuery automatically, one table per system, exactly as the vendor delivered them. Nobody downloads or uploads files by hand any more.','BigQuery dataset <code>stg_softball</code> with <code>stg_trackman</code>, <code>stg_rapsodo</code> and <code>stg_hittrax</code>. Raw columns preserved so any downstream fix can be replayed.'],
+ ['s3','Standardize into one table',1,'SQL translates the three vendors\' different column names, data types and date formats into one common schema, so a spin rate is a spin rate whichever system measured it.','Curated table <code>cur_softball.cur_pitch_unified</code> on the Trackman schema. Typed with <code>SAFE_CAST</code>; per-vendor date parsing (Rapsodo <code>%a %b %d %Y %I:%M:%S %p</code>, HitTrax <code>%m/%d/%Y</code>). The app checks the curated table has the columns it needs and falls back to staging if not.'],
+ ['s4','Label each session',1,'The app decides whether each session was a game, a scrimmage, a bullpen or batting practice from who pitched and who batted, and keeps the reason, so practice numbers never get mixed into game numbers by accident.','Rules on file names, session notes and team codes (Purdue vs opponent, Purdue vs Purdue, Purdue batter with no pitcher). Each row carries <code>SessionType</code> and <code>SessionTypeReason</code>; placeholder team codes are filtered out.'],
+ ['s5','Turn data into answers',0,'An interactive dashboard with pitcher and batter profiles, a side-by-side matchup comparison and automatic "scout insights" that put the numbers into words a coach can act on.','Shiny for Python with Plotly and matplotlib; pandas for metrics (usage, velocity, spin, break, strike, whiff, chase and contact rates; slash line and wOBA; out rate by zone; spray and exit velocity vs launch angle).'],
+ ['s6','Recommend pitches',0,'Machine-learning models trained on the whole league\'s pitches score each of a pitcher\'s pitch types and name her best pitch to get ahead and her best put-away pitch.','Gradient-boosted classifiers with isotonic calibration for strike and whiff probability; ROC-AUC 0.93 and 0.86 on a 20% validation split; smoothed batter and pitcher priors; descriptive fallback when data is thin.'],
+ ['s7','Hand coaches a page',0,'One-page pitcher and batter reports, downloadable from any profile or generated from any Trackman file, for the dugout and for player meetings.','Shared matplotlib report library used by every entry point, so a report looks the same wherever it\'s made; single- and multi-player PDFs; a custom-report tab for ad-hoc uploads.'],
+ ['s8','Ship it to the cloud',1,'Packaged the app and deployed it to Google Cloud Run, so staff open it in a browser from anywhere and it reads live data straight from BigQuery, with only the dates they ask for.','Docker image on Python 3.13; Cloud Run service with a dedicated runtime service account holding BigQuery read access (no key files in the image); date-range SQL with in-memory caching; sources loaded only when first selected.']];
+$('phases').innerHTML = PHASES.map(([id,h,m,plain,tech],i)=>`<div class="phase" id="${id}"><div><div class="k">Stage ${i+1}${m?'<span class="mine-tag">My work</span>':''}</div><h3>${h}</h3></div><p>${plain}</p><div class="tech"><b>Technical detail:</b> ${tech}</div></div>`).join('');
+
+const STACK = [
+ ['Capture',[['Trackman ingestion','in-game pitch and batted-ball tracking',1],['Rapsodo ingestion','practice pitching sessions',1],['HitTrax ingestion','practice hitting sessions',1]]],
+ ['Store',[['BigQuery staging','one raw table per source',1],['BigQuery curated','unified pitch-level table',1]]],
+ ['Transform',[['SQL','standardize names, types and dates',1],['Python, pandas','cleaning, metrics and session labelling',1]]],
+ ['Analyze',[['Shiny for Python','interactive dashboard',0],['Plotly, matplotlib','charts and PDF reports',0],['scikit-learn','calibrated gradient boosting',0]]],
+ ['Deliver',[['Docker','reproducible app image',1],['Google Cloud Run','hosted app, service-account access to BigQuery',1],['PDF reports','one-page pitcher and batter profiles',0]]]];
+$('stackg').innerHTML = STACK.map(([h,bs])=>`<div class="lane"><h4>${h}</h4>${bs.map(([b,s,m])=>`<div class="box${m?' mine':''}"><b>${b}</b><span>${s}</span></div>`).join('')}</div>`).join('');
+$('whyrows').innerHTML = [
+ ['BigQuery','Serverless SQL with nothing to administer, cheap at a team\'s data volume, and one place every tool can read from'],
+ ['Staging + curated layers','Raw exports stay untouched for replay and auditing; the curated layer gives the app one clean, stable schema'],
+ ['Trackman schema as the standard','Trackman carried the richest data and the game context, so mapping the practice systems onto it let every chart work across all three sources'],
+ ['Shiny for Python','The team worked in Python; one language from data cleaning to models to the interface'],
+ ['Cloud Run + service account','Scales to zero between sessions, deploys from a Docker image, and reaches BigQuery without storing credentials'],
+ ['Calibrated gradient boosting','Handles non-linear pitch shape and location effects; calibration makes the probabilities trustworthy enough to rank pitches']
+].map(r=>`<tr><td data-l="Choice"><b>${r[0]}</b></td><td data-l="Reason">${r[1]}</td></tr>`).join('');
+
+const FEAT = [
+ ['Pitcher profile','"What does she throw, and where?"','Pitch mix, location and movement plots, a per-pitch summary table, performance against passive and aggressive hitters, and scout insights by count.'],
+ ['Batter profile','"Where does she hurt us, and where can we get her out?"','Batting line, results by pitch type, out rate by zone, pitch results, spray chart, exit velocity vs launch angle with a barrel zone, and a plate-discipline radar.'],
+ ['Opponent scouting','"How do we beat this team?"','Any opposing team\'s pitchers and hitters from 400+ universities, with a Purdue player and an opponent side by side: slash line, out rate by zone, pitch results and plate discipline, with key takeaways for the game plan.'],
+ ['Pitch predictions','"Which pitch should she throw with two strikes?"','League-trained models name the best pitch to get ahead and the best put-away pitch, with the reasoning and when to use each.'],
+ ['Scout insights','"Tell me in one line."','Rules turn the numbers into short, labelled notes: first-pitch tendencies, counts where a pitch works best, safe and attack zones for hitters.'],
+ ['One-page reports','"Can I take this to the dugout?"','Pitcher and batter PDFs from any profile, plus a custom-report tab that builds them from any uploaded Trackman file.']];
+$('feat').innerHTML = FEAT.map(([h,q,p])=>`<div class="card"><h4>${h}</h4><div class="q">${q}</div><p>${p}</p></div>`).join('');
+
+const KG = [
+ ['Pitching',['Usage %','Max and average velocity','Spin rate','Induced vertical break','Horizontal break','Strike %','Called strike %','Swing %','Whiff %','Zone swing %','Zone contact %','Chase %']],
+ ['Hitting',['PA, AB, H, 2B, 3B, HR','BB, K, HBP','BA, OBP, SLG, OPS','wOBA','Exit velocity','Launch angle','Spray direction','Out rate by zone']],
+ ['Plate discipline',['Contact %','Outside-zone contact %','Zone %','Zone swing %','Chase %','Whiff %']]];
+$('kpigroups').innerHTML = KG.map(([h,ks])=>`<div class="kgrp"><h4>${h}</h4><div class="chips">${ks.map(k=>`<span>${k}</span>`).join('')}</div></div>`).join('');
+
+$('rules').innerHTML = [
+ ['File is a batting-practice export','Batting practice'],
+ ['Session notes say bullpen','Bullpen'],
+ ['Purdue batter, no pitcher recorded','Batting practice'],
+ ['Purdue against Purdue','Scrimmage'],
+ ['Purdue against another team','Live game']
+].map(([w,t])=>`<div class="rule"><span>${w}</span><b>${t}</b></div>`).join('');
+
+$('skills').innerHTML = ['Google BigQuery','SQL','Data modeling (staging and curated layers)','Pipeline automation','Google Cloud Run','Docker','IAM and service accounts','Python','pandas','Shiny for Python','Plotly','matplotlib','scikit-learn','Gradient boosting','Probability calibration','Sports analytics (Trackman, Rapsodo, HitTrax)','Stakeholder management','Technical documentation','Data storytelling'].map(s=>`<span>${s}</span>`).join('');
+}
+</script>
+</body>
+</html>
