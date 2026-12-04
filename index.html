@@ -19,7 +19,7 @@
    IDEA the same ledger as the case studies: black field, old-gold rules, numbered sheets
    COLOUR white sheet, ink, black field, Boilermaker gold accents (old gold fills, aged gold for text), steel greys
    TYPE Archivo + Inter
-   LAYOUT title block with headline figures; career route full width; numbered sheets below; stacks under 600px */
+   LAYOUT title block; career route full width; numbered sheets below; stacks under 600px */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f11);--ink:light-dark(#121316,#ecebe6);--mute:light-dark(#555960,#a4a7ae);--rule:light-dark(#dedcd4,#2c2d31);--panel:light-dark(#f6f4ee,#16171a);--field:#0b0b0c;--fieldink:#ece3cf;--chalk:rgba(207,185,145,.16);--gold:#cfb991;--rush:#daaa00;--acc:light-dark(#8e6f3e,#ddb945);--s1:light-dark(#555960,#9ea2aa)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
@@ -40,7 +40,7 @@ li{margin:4px 0;max-width:72ch}
 
 /* hero */
 .hero{background:var(--field);color:var(--fieldink);background-image:linear-gradient(var(--chalk) 1px,transparent 1px),linear-gradient(90deg,var(--chalk) 1px,transparent 1px);background-size:32px 32px;border-bottom:6px solid var(--gold)}
-.tb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:end;border:2px solid rgba(207,185,145,.6);padding:22px}
+.tb{border:2px solid rgba(207,185,145,.6);padding:22px}
 .who{font-size:15px;color:#d9d3c3;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .who b{color:#fff;font-weight:600}
 .who a{color:var(--gold)}
@@ -51,12 +51,6 @@ li{margin:4px 0;max-width:72ch}
 .btn{display:inline-block;text-decoration:none;font:700 15px Archivo,sans-serif;padding:10px 16px;border-radius:6px;border:2px solid var(--gold);color:var(--gold)}
 .btn.solid{background:var(--gold);color:#111}
 .btn:hover,.btn:focus-visible{background:var(--rush);border-color:var(--rush);color:#111}
-.facts{border-left:1px solid rgba(207,185,145,.45)}
-.facts h4{margin:0;padding:6px 14px;font:600 13px Inter,sans-serif;color:#111;background:var(--gold)}
-.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.fg div{padding:10px 14px;border-bottom:1px solid rgba(207,185,145,.28)}
-.fg b{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 Archivo,sans-serif;color:#fff;white-space:nowrap}
-.fg span{font-size:13px;color:#cfc8b6}
 .route{margin-top:22px;border:2px solid rgba(207,185,145,.6);border-top:0;padding:18px 22px 22px}
 .route .gh{font-size:14px;color:#d9d3c3;margin-bottom:14px}
 .stations{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -67,7 +61,6 @@ li{margin:4px 0;max-width:72ch}
 .st:hover i,.st:focus-visible i{transform:scale(1.12)}
 .st b{font:700 14px/1.2 Archivo,sans-serif}
 .st span{font-size:12.5px;color:#cfc8b6;line-height:1.35}
-@media(max-width:900px){.tb{grid-template-columns:minmax(0,1fr)}.facts{border-left:0;border-top:1px solid rgba(207,185,145,.45)}}
 @media(max-width:760px){.stations{grid-template-columns:minmax(0,1fr);gap:10px}.stations::before{left:17px;right:auto;top:20px;bottom:20px;width:6px;height:auto}.st{grid-template-columns:40px minmax(0,1fr);text-align:left;justify-items:start;column-gap:12px;align-items:center}.st i{grid-row:span 2}.route{padding:14px}.tb{padding:16px}}
 
 /* sheets */
@@ -99,10 +92,7 @@ li{margin:4px 0;max-width:72ch}
 .photo{margin:0;border:2px solid var(--gold);border-radius:8px;overflow:hidden;background:#111;aspect-ratio:4/5}
 .photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .about .lead{font-size:18px}
-.looking{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;border:2px solid var(--gold);border-radius:8px;padding:14px 16px;background:color-mix(in srgb,var(--gold) 10%,var(--bg));margin-top:18px}
-.looking b.tag{font:800 13px Archivo,sans-serif;color:#111;background:var(--gold);padding:6px 10px;border-radius:4px;white-space:nowrap}
-.looking p{margin:0;max-width:none}
-@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.photo{max-width:260px}.looking{grid-template-columns:minmax(0,1fr)}.looking b.tag{justify-self:start}}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.photo{max-width:260px}}
 
 /* case studies */
 .cases{display:grid;gap:18px}
@@ -166,15 +156,6 @@ li{margin:4px 0;max-width:72ch}
     <p>I build the whole path from a team's question to a tool they use every week: cloud data pipelines, warehouses, dashboards and AI that reads what people used to read by hand. 3.5 years as a client-facing business analyst, and an MS in Business Analytics and Information Management from Purdue.</p>
     <div class="cta"><a class="btn solid" href="#cases">See the case studies</a><a class="btn" href="#contact">Get in touch</a></div>
    </div>
-   <div class="facts">
-    <h4>In numbers</h4>
-    <div class="fg">
-     <div><b>5M+</b><span>rows of game telemetry piped into BigQuery for Purdue Softball</span></div>
-     <div><b>5,000+</b><span>financial PDFs turned into structured data for the Purdue Research Foundation</span></div>
-     <div><b>15%</b><span>fewer construction project delays, ~$350K a year saved for a client</span></div>
-     <div><b>20+ hrs</b><span>of manual work removed every week, on two separate projects</span></div>
-    </div>
-   </div>
   </div>
   <div class="route" aria-label="Career path">
    <div class="gh">My path so far (select a stop to jump to it)</div>
@@ -194,7 +175,6 @@ li{margin:4px 0;max-width:72ch}
    <p>I started as a business analyst at Alliant Infotech, sitting between construction clients and the engineers who built their analytics. Over three and a half years I interviewed everyone from executives to site crews, wrote the SQL and pipelines behind a construction-management product, and built the Power BI dashboard that cut a client's project delays by 15%.</p>
    <p>At Purdue I moved closer to the engineering. For Purdue Softball I built the pipeline that brings three tracking systems into one BigQuery warehouse behind the coaches' dashboard. For the Purdue Research Foundation I led a 40-person student team and built the Azure infrastructure for a platform that reads fund documents with an LLM and adds up exposure across every fund.</p>
    <p>Most of my projects follow the same pattern: find out what people actually need, get the data into one trusted place, check the numbers against answers people already trust, and ship something they can use without me in the room.</p>
-   <div class="looking"><b class="tag">Open to</b><p>Data engineering, analytics engineering, data and BI analytics, and data and AI consulting roles across the US, remote, hybrid or on site.</p></div>
   </div>
  </div>
 </div></section>
