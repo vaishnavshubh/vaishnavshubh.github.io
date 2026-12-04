@@ -1,55 +1,327 @@
 <!DOCTYPE html>
-<html class="theme-auto" lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Shubh Vaishnav | Links</title>
-    <link rel="icon" type="image/jpeg" href="images/avatar.jpg">
-    <meta name="description" content="Shubh Vaishnav: LinkedIn, portfolio, email, and a link to book a meeting.">
-    <link rel="canonical" href="https://vaishnavshubh.github.io/">
-    <meta name="author" content="Shubh Vaishnav">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubh Vaishnav · Data, Analytics and Applied AI</title>
+<meta name="description" content="Portfolio of Shubh Vaishnav: cloud data pipelines, dashboards and applied AI. Case studies from Purdue Softball, the Purdue Research Foundation and Alliant Infotech, plus projects in multi-agent optimization, LLM chatbots and machine learning.">
+<link rel="canonical" href="https://vaishnavshubh.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shubh Vaishnav · Data, Analytics and Applied AI">
+<meta property="og:description" content="Cloud data pipelines, dashboards and applied AI, with case studies from sports analytics, investment analytics and construction.">
+<meta property="og:url" content="https://vaishnavshubh.github.io/">
+<meta property="og:image" content="https://vaishnavshubh.github.io/images/profile.jpg">
+<link rel="icon" type="image/jpeg" href="images/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a portfolio a recruiter skims in 60 seconds, with case studies an engineer reads in 10 minutes
+   IDEA the same ledger as the case studies: black field, old-gold rules, numbered sheets
+   COLOUR white sheet, ink, black field, Boilermaker gold accents (old gold fills, aged gold for text), steel greys
+   TYPE Archivo + Inter
+   LAYOUT title block with headline figures; career route full width; numbered sheets below; stacks under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f11);--ink:light-dark(#121316,#ecebe6);--mute:light-dark(#555960,#a4a7ae);--rule:light-dark(#dedcd4,#2c2d31);--panel:light-dark(#f6f4ee,#16171a);--field:#0b0b0c;--fieldink:#ece3cf;--chalk:rgba(207,185,145,.16);--gold:#cfb991;--rush:#daaa00;--acc:light-dark(#8e6f3e,#ddb945);--s1:light-dark(#555960,#9ea2aa)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;text-wrap:balance}
+h3{font-size:20px;font-weight:700;margin:26px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--acc)}
+a:focus-visible{outline:3px solid var(--rush);outline-offset:2px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+.note{font-size:14px;color:var(--mute)}
+ul{padding-left:1.25em;margin:0 0 12px}
+li{margin:4px 0;max-width:72ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Shubh Vaishnav">
-    <meta property="og:description" content="LinkedIn, portfolio, email, and a link to book a meeting.">
-    <meta property="og:url" content="https://vaishnavshubh.github.io/">
-    <meta property="og:image" content="https://vaishnavshubh.github.io/images/avatar@2x.jpg">
-    <meta name="twitter:card" content="summary">
+/* hero */
+.hero{background:var(--field);color:var(--fieldink);background-image:linear-gradient(var(--chalk) 1px,transparent 1px),linear-gradient(90deg,var(--chalk) 1px,transparent 1px);background-size:32px 32px;border-bottom:6px solid var(--gold)}
+.tb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:end;border:2px solid rgba(207,185,145,.6);padding:22px}
+.who{font-size:15px;color:#d9d3c3;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.who b{color:#fff;font-weight:600}
+.who a{color:var(--gold)}
+.tb h1{font-size:clamp(36px,5.4vw,62px);font-weight:800;color:#fff}
+.tb h1 span{display:block;color:var(--gold);font-size:.56em;margin-top:8px;letter-spacing:-.01em}
+.tb p{color:#d9d3c3;margin:14px 0 0;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-block;text-decoration:none;font:700 15px Archivo,sans-serif;padding:10px 16px;border-radius:6px;border:2px solid var(--gold);color:var(--gold)}
+.btn.solid{background:var(--gold);color:#111}
+.btn:hover,.btn:focus-visible{background:var(--rush);border-color:var(--rush);color:#111}
+.facts{border-left:1px solid rgba(207,185,145,.45)}
+.facts h4{margin:0;padding:6px 14px;font:600 13px Inter,sans-serif;color:#111;background:var(--gold)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fg div{padding:10px 14px;border-bottom:1px solid rgba(207,185,145,.28)}
+.fg b{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 Archivo,sans-serif;color:#fff;white-space:nowrap}
+.fg span{font-size:13px;color:#cfc8b6}
+.route{margin-top:22px;border:2px solid rgba(207,185,145,.6);border-top:0;padding:18px 22px 22px}
+.route .gh{font-size:14px;color:#d9d3c3;margin-bottom:14px}
+.stations{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stations::before{content:"";position:absolute;left:8%;right:8%;top:17px;height:6px;background:var(--gold);border-radius:3px}
+.st{position:relative;text-align:center;text-decoration:none;color:#fff;display:grid;justify-items:center;gap:8px;padding-bottom:4px}
+.st i{width:40px;height:40px;border-radius:50%;background:#fff;border:6px solid var(--gold);display:grid;place-items:center;font:800 14px Archivo,sans-serif;color:#111;font-style:normal;z-index:1;transition:transform .2s}
+.st.now i{background:var(--rush);border-color:#fff}
+.st:hover i,.st:focus-visible i{transform:scale(1.12)}
+.st b{font:700 14px/1.2 Archivo,sans-serif}
+.st span{font-size:12.5px;color:#cfc8b6;line-height:1.35}
+@media(max-width:900px){.tb{grid-template-columns:minmax(0,1fr)}.facts{border-left:0;border-top:1px solid rgba(207,185,145,.45)}}
+@media(max-width:760px){.stations{grid-template-columns:minmax(0,1fr);gap:10px}.stations::before{left:17px;right:auto;top:20px;bottom:20px;width:6px;height:auto}.st{grid-template-columns:40px minmax(0,1fr);text-align:left;justify-items:start;column-gap:12px;align-items:center}.st i{grid-row:span 2}.route{padding:14px}.tb{padding:16px}}
 
-    <link rel="preload" href="fonts/open-sans-v34-vietnamese_latin-ext_latin_hebrew_greek-ext_greek_cyrillic-ext_cyrillic-regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/open-sans-v34-vietnamese_latin-ext_latin_hebrew_greek-ext_greek_cyrillic-ext_cyrillic-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/open-sans-v34-vietnamese_latin-ext_latin_hebrew_greek-ext_greek_cyrillic-ext_cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+/* sheets */
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);white-space:nowrap}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel)}
+@media(max-width:900px){.nav{position:static}}
+.sheet{border-top:1px solid var(--rule)}
+.sheet:nth-of-type(even){background:var(--panel)}
+.shead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-bottom:18px}
+.sno{font:800 15px/1 Archivo,sans-serif;color:var(--gold);background:#111;padding:10px 12px;border-radius:4px;white-space:nowrap}
+.shead p{margin:8px 0 0;color:var(--mute)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.why{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:14px 0}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:16px}
+.sheet:nth-of-type(odd) .card{background:var(--panel)}
+.card h4{margin:0 0 6px;font:700 17px Archivo,sans-serif}
+.card p{font-size:15px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--rule);background:var(--bg);border-radius:14px;padding:3px 10px;font-size:13px}
+.sheet:nth-of-type(odd) .chips span{background:var(--panel)}
+.sheet:nth-of-type(odd) .card .chips span{background:var(--bg)}
+.sheet:nth-of-type(even) .card .chips span{background:var(--panel)}
 
-    <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/brands.css">
-  </head>
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 44px;align-items:start}
+.photo{margin:0;border:2px solid var(--gold);border-radius:8px;overflow:hidden;background:#111;aspect-ratio:4/5}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.about .lead{font-size:18px}
+.looking{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;border:2px solid var(--gold);border-radius:8px;padding:14px 16px;background:color-mix(in srgb,var(--gold) 10%,var(--bg));margin-top:18px}
+.looking b.tag{font:800 13px Archivo,sans-serif;color:#111;background:var(--gold);padding:6px 10px;border-radius:4px;white-space:nowrap}
+.looking p{margin:0;max-width:none}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.photo{max-width:260px}.looking{grid-template-columns:minmax(0,1fr)}.looking b.tag{justify-self:start}}
+
+/* case studies */
+.cases{display:grid;gap:18px}
+.case{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:var(--bg);border:1px solid var(--rule);border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.case:hover,.case:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
+.case .body{padding:20px 22px;border-left:6px solid var(--gold)}
+.case .k{font:700 13px Inter,sans-serif;color:var(--acc);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.case h3{margin:0 0 10px;font-size:clamp(21px,2.2vw,26px)}
+.case p{font-size:15.5px}
+.case .go{display:inline-block;margin-top:6px;font:700 15px Archivo,sans-serif;color:var(--acc)}
+.case:hover .go{text-decoration:underline}
+.case .nums{background:var(--field);color:#fff;display:grid;grid-template-rows:repeat(3,minmax(0,auto));align-content:center;background-image:linear-gradient(var(--chalk) 1px,transparent 1px),linear-gradient(90deg,var(--chalk) 1px,transparent 1px);background-size:24px 24px}
+.case .nums div{padding:12px 18px;border-bottom:1px solid rgba(207,185,145,.28)}
+.case .nums div:last-child{border-bottom:0}
+.case .nums b{display:block;font:800 clamp(22px,2.4vw,28px)/1.1 Archivo,sans-serif;color:var(--gold);white-space:nowrap}
+.case .nums span{font-size:13px;color:#cfc8b6}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
+
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
+.proj .card{display:grid;gap:10px;align-content:start;border-top:4px solid var(--gold)}
+.proj .card .k{font:600 12.5px Inter,sans-serif;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.proj .card h4{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;font-weight:600}
+
+/* experience */
+.job{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px 32px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.job:last-child{border-bottom:0}
+.job .k{font:700 13px Inter,sans-serif;color:var(--acc);margin-bottom:4px}
+.job h3{margin:0;font-size:19px}
+.job .org{font-size:15px;color:var(--mute);margin-top:4px}
+.job ul{margin:0 0 10px}
+.job li{font-size:15.5px}
+.job .cs{font-size:14.5px;font-weight:600}
+@media(max-width:800px){.job{grid-template-columns:minmax(0,1fr)}}
+
+/* skills */
+.skg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:960px){.skg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.skg{grid-template-columns:minmax(0,1fr)}}
+.skg .card{display:grid;gap:10px;align-content:start}
+.skg .card h4{margin:0;padding-bottom:8px;border-bottom:3px solid var(--gold)}
+
+/* footer */
+.foot{background:var(--field);color:#d9d3c3;border-top:6px solid var(--gold)}
+.foot a{color:var(--gold)}
+.foot h2{color:#fff}
+.foot p{max-width:60ch}
+.contact{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;font-size:16px}
+</style>
+</head>
 <body>
-    <div class="container">
-        <div class="column">
-          <main>
-            <img class="avatar avatar--rounded" src="images/avatar.jpg" srcset="images/avatar@2x.jpg 2x" alt="Shubh Vaishnav" width="128" height="128" fetchpriority="high">
-            <h1>Shubh Vaishnav</h1>
-            <p>Data &amp; analytics. Let's connect.</p>
 
-            <nav class="button-stack" aria-label="Links">
-              <!-- Book a meeting: paste your Google Calendar booking page URL (Calendar > Create > Appointment schedule > Open booking page) -->
-              <a class="button button-google-black" href="https://calendar.app.google/M8kzPVZa2xcadzhq6" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/google-calendar.svg" alt="Google Calendar Logo">Book a meeting</a>
-              <!-- LinkedIn -->
-              <a class="button button-linked" href="https://www.linkedin.com/in/shubh-vaishnav/" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/linkedin.svg" alt="LinkedIn Logo">LinkedIn</a>
-              <!-- Portfolio -->
-              <a class="button button-default" href="https://shubhvaishnav.vercel.app" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-website.svg" alt="Website Icon">Portfolio</a>
-              <!-- Email -->
-              <a class="button button-google-black" href="mailto:shubh.vaishnav.sv@gmail.com"><img class="icon" aria-hidden="true" src="images/icons/gmail.svg" alt="Gmail Logo">Email me</a>
-            </nav>
-          </main>
-
-          <footer>
-            Built with <a href="https://littlelink.io" target="_blank" rel="noopener">LittleLink</a>
-          </footer>
-        </div>
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div class="tb">
+   <div>
+    <div class="who"><b>Portfolio</b><a href="https://www.linkedin.com/in/shubh-vaishnav/">LinkedIn</a><a href="https://github.com/vaishnavshubh">GitHub</a><a href="mailto:shubh.vaishnav.sv@gmail.com">shubh.vaishnav.sv@gmail.com</a></div>
+    <h1>Shubh Vaishnav <span>Data, analytics and applied AI</span></h1>
+    <p>I build the whole path from a team's question to a tool they use every week: cloud data pipelines, warehouses, dashboards and AI that reads what people used to read by hand. 3.5 years as a client-facing business analyst, and an MS in Business Analytics and Information Management from Purdue.</p>
+    <div class="cta"><a class="btn solid" href="#cases">See the case studies</a><a class="btn" href="#contact">Get in touch</a></div>
+   </div>
+   <div class="facts">
+    <h4>In numbers</h4>
+    <div class="fg">
+     <div><b>5M+</b><span>rows of game telemetry piped into BigQuery for Purdue Softball</span></div>
+     <div><b>5,000+</b><span>financial PDFs turned into structured data for the Purdue Research Foundation</span></div>
+     <div><b>15%</b><span>fewer construction project delays, ~$350K a year saved for a client</span></div>
+     <div><b>20+ hrs</b><span>of manual work removed every week, on two separate projects</span></div>
     </div>
+   </div>
+  </div>
+  <div class="route" aria-label="Career path">
+   <div class="gh">My path so far (select a stop to jump to it)</div>
+   <div class="stations" id="stations"></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="scroll" id="nav"></div></nav>
+
+<section class="sheet band" id="about"><div class="wrap">
+ <div class="shead"><span class="sno">01</span><div><h2>About me</h2></div></div>
+ <div class="about">
+  <figure class="photo"><img src="images/profile.jpg" alt="Shubh Vaishnav" width="640" height="634" loading="lazy"></figure>
+  <div>
+   <p class="lead">I like data work that ends with someone doing their job differently, not just with a chart.</p>
+   <p>I started as a business analyst at Alliant Infotech, sitting between construction clients and the engineers who built their analytics. Over three and a half years I interviewed everyone from executives to site crews, wrote the SQL and pipelines behind a construction-management product, and built the Power BI dashboard that cut a client's project delays by 15%.</p>
+   <p>At Purdue I moved closer to the engineering. For Purdue Softball I built the pipeline that brings three tracking systems into one BigQuery warehouse behind the coaches' dashboard. For the Purdue Research Foundation I led a 40-person student team and built the Azure infrastructure for a platform that reads fund documents with an LLM and adds up exposure across every fund.</p>
+   <p>Most of my projects follow the same pattern: find out what people actually need, get the data into one trusted place, check the numbers against answers people already trust, and ship something they can use without me in the room.</p>
+   <div class="looking"><b class="tag">Open to</b><p>Data engineering, analytics engineering, data and BI analytics, and data and AI consulting roles across the US, remote, hybrid or on site.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sheet band" id="cases"><div class="wrap">
+ <div class="shead"><span class="sno">02</span><div><h2>Case studies: three projects, start to finish</h2><p>Each one walks through the problem, how it works, the architecture and the results, with the parts I built marked.</p></div></div>
+ <div class="cases" id="caselist"></div>
+</div></section>
+
+<section class="sheet band" id="projects"><div class="wrap">
+ <div class="shead"><span class="sno">03</span><div><h2>More projects</h2><p>Smaller builds in multi-agent systems, data engineering, LLM applications and machine learning.</p></div></div>
+ <div class="proj" id="projlist"></div>
+</div></section>
+
+<section class="sheet band" id="experience"><div class="wrap">
+ <div class="shead"><span class="sno">04</span><div><h2>Experience and education</h2></div></div>
+ <div id="jobs"></div>
+</div></section>
+
+<section class="sheet band" id="skills"><div class="wrap">
+ <div class="shead"><span class="sno">05</span><div><h2>Skills</h2><p>Grouped by what they are for, all used in the projects above.</p></div></div>
+ <div class="skg" id="skg"></div>
+</div></section>
+
+<footer class="foot band" id="contact"><div class="wrap">
+ <div class="shead"><span class="sno" style="background:var(--gold);color:#111">06</span><div><h2>Let's talk</h2></div></div>
+ <p>The quickest way to reach me is email or LinkedIn. If you'd like to talk through one of the case studies, book a time below.</p>
+ <div class="contact">
+  <a href="mailto:shubh.vaishnav.sv@gmail.com">shubh.vaishnav.sv@gmail.com</a>
+  <a href="https://www.linkedin.com/in/shubh-vaishnav/">LinkedIn</a>
+  <a href="https://github.com/vaishnavshubh">GitHub</a>
+  <a href="https://calendar.app.google/M8kzPVZa2xcadzhq6">Book a meeting</a>
+  <a href="links/">All links</a>
+  <!-- Résumé: add the PDF to this repo (e.g. resume.pdf) and uncomment the next line -->
+  <!-- <a href="resume.pdf">Résumé (PDF)</a> -->
+ </div>
+ <p style="margin-top:22px;font-size:14px;color:#bdb6a4;max-width:none">© <span id="yr">2026</span> Shubh Vaishnav. Client and partner data in these projects is confidential and does not appear on this site.</p>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+$('yr').textContent = new Date().getFullYear();
+
+/* career route: anchor, name, caption, current */
+$('stations').innerHTML = [
+ ['j-bba','BBA','Devi Ahilya University · 2021',0],
+ ['j-alliant','Business Analyst','Alliant Infotech · 2022–2025',0],
+ ['j-ms','MS BAIM','Purdue University · 2025–2026',0],
+ ['j-softball','Sports Analytics','Purdue Athletics · 2026',0],
+ ['j-prf','Data Science Researcher','Purdue Research Foundation · 2026',1]
+].map(([id,b,s,n],i)=>`<a class="st${n?' now':''}" href="#${id}"><i>${i+1}</i><b>${b}</b><span>${s}</span></a>`).join('');
+
+$('nav').innerHTML = [['about','About'],['cases','Case studies'],['projects','Projects'],['experience','Experience'],['skills','Skills'],['contact','Contact']].map(([i,n])=>`<a href="#${i}">${n}</a>`).join('');
+
+/* case studies: url, kicker, title, summary, [number, label] x3, chips */
+const CASES = [
+ ['softball-analytics/','Sports analytics · Purdue Athletics','Purdue Softball: one warehouse for three tracking systems',
+  'Coaches had game and practice data in three vendors\' formats and spent hours combining it by hand. I built the ingestion pipeline that brings Trackman, Rapsodo and HitTrax data into BigQuery, designed the warehouse and wrote the SQL and Python that turn it into one pitch-level table behind the coaches\' dashboard, predictions and scouting reports.',
+  [['5M+','rows of game telemetry ingested'],['400+','universities\' players to scout'],['20+ hrs','of data prep removed each week']],
+  ['GCP','BigQuery','Cloud Run','Python','SQL','Shiny']],
+ ['prf-exposure-analytics/','Investment analytics · Purdue Research Foundation','Cross-fund exposure: reading 5,000+ fund PDFs with an LLM',
+  'Every fund reports its holdings in its own PDF layout, so seeing total exposure meant re-typing numbers by hand. I led a 40-person student team, turned the finance team\'s questions into specifications, and built the Azure infrastructure for a pipeline that parses the documents with the Claude API, checks the results and adds up exposure across every fund.',
+  [['5,000+','financial PDFs parsed'],['20+ hrs','of manual review removed each week'],['40','students led across 7 sub-teams']],
+  ['Azure','Azure SQL','Claude API','Python','Team leadership']],
+ ['construction-delay/case-study/','Construction · Alliant Infotech','Predicting construction delays three weeks before they happen',
+  'A construction company kept finishing projects late and found out too late to act. As the business analyst, I joined schedule, weather, crew and subcontractor data into one warehouse and built an early-warning model and Power BI dashboard for weekly planning. The case study recreates it end to end on synthetic data.',
+  [['15%','fewer project delays'],['~$350K','saved for the client each year'],['3 weeks','of warning before a slip']],
+  ['SQL','Python','Power BI','GCP','Machine learning']]
+];
+$('caselist').innerHTML = CASES.map(([u,k,h,p,n,c])=>`<a class="case" href="${u}"><div class="body"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div><span class="go">Read the case study →</span></div><div class="nums">${n.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div></a>`).join('');
+
+/* projects: kicker, title, text, chips, [[label,url]] */
+const PROJ = [
+ ['Multi-agent systems','Smart Factory Digital Twin Optimizer',
+  'A factory twin shows which stations are overloaded but not what to do about it. I built the decision layer: three LangGraph agents read the twin, flag stations over a utilization threshold and propose concrete moves, such as rebalancing work, staging kits and reallocating mobile robots, served as an API and web UI on Cloud Run.',
+  ['Python','LangGraph','FastAPI','Docker','Cloud Run'],
+  [['Live demo','https://smart-factory-optimizer-655208899943.us-central1.run.app/'],['Code','https://github.com/vaishnavshubh/twin_factory_optimizer']]],
+ ['Data engineering','Automated job-market data pipeline',
+  'A scheduled Cloud Run job that pulls postings from public applicant-tracking-system APIs (Greenhouse, Lever, Ashby, Workday) several times a day, filters and de-duplicates them into Google Sheets, mirrors them to BigQuery, scores new postings with Gemini, logs failing sources for review and emails a digest when something new arrives.',
+  ['Python','Cloud Run','Cloud Scheduler','BigQuery','Google Sheets API','Gemini'],
+  []],
+ ['LLM application','FinLit: a financial-literacy chatbot',
+  'A chatbot that walks early-career professionals through budgeting, credit, retirement accounts and student loans. It keeps the language model and the rules apart: one model call extracts facts from each message, plain code tracks the conversation\'s phases and checks the data, and retrieval grounds the final plan in curated material.',
+  ['Python','LLM','RAG','LangChain','Streamlit'],
+  [['Live demo','https://finlitchatbot.streamlit.app'],['Code','https://github.com/vaishnavshubh/chatbot']]],
+ ['Machine learning','Bankruptcy risk model',
+  'A model that scores how likely a company is to go bankrupt from its financial ratios, on a heavily imbalanced dataset. Compared several models and tuned an XGBoost classifier, reaching a mean AUC of 0.907 and finishing 3rd of 53 teams.',
+  ['Python','XGBoost','scikit-learn','pandas'],
+  []]
+];
+$('projlist').innerHTML = PROJ.map(([k,h,p,c,l])=>`<div class="card"><div class="k">${k}</div><h4>${h}</h4><p>${p}</p><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div>${l.length?`<div class="links">${l.map(([t,u])=>`<a href="${u}">${t} →</a>`).join('')}</div>`:''}</div>`).join('');
+
+/* experience: anchor, dates, title, org, bullets, case study link */
+const JOBS = [
+ ['j-prf','Jun 2026 – Aug 2026','Data Science Researcher','Purdue Research Foundation, Office of Investments',
+  ['Built the Azure data lake, Azure SQL database and hosting for an LLM parsing workflow (Claude API) that turns 5,000+ financial PDFs into structured exposure data, removing 20+ hours a week of manual review',
+   'Delivered a Python dashboard showing overlapping exposure across funds, supporting portfolio risk monitoring',
+   'Led a 40-person student team across 7 sub-teams and was the primary liaison to the finance team, turning their questions into specifications'],
+  ['prf-exposure-analytics/','Read the case study']],
+ ['j-softball','Jan 2026 – Mar 2026','Sports Analytics Intern','Purdue Athletics, Softball',
+  ['Built an ELT pipeline on GCP (Cloud Scheduler, Cloud Storage, Cloud Run, BigQuery) that ingests 5M+ rows of game telemetry for Purdue and 400+ other college programs',
+   'Ran discovery interviews with the coaching staff and delivered a self-service dashboard of 15+ game and practice metrics used to scout opponents, plan games and develop players'],
+  ['softball-analytics/','Read the case study']],
+ ['j-ms','Aug 2025 – Aug 2026','MS, Business Analytics and Information Management (STEM)','Purdue University',
+  ['Coursework included data mining, cloud computing, big data and MLOps, analyzing unstructured data, AI for business decisions, AI-enhanced optimization and data workflows for investments'],
+  null],
+ ['j-alliant','Jan 2022 – Jun 2025','Business Analyst','Alliant Infotech',
+  ['Built a Power BI construction-management dashboard combining project, weather and subcontractor data that cut a client\'s project delays by 15% and saved about $350,000 a year',
+   'Wrote SQL and automated ETL/ELT pipelines on GCP to bring live project, weather and vendor data into one governed source for reporting',
+   'Primary client-facing liaison: interviewed 10+ stakeholders, from executives to site crews, to define and validate requirements',
+   'Ran A/B tests on product features and built training that brought 25+ users, including managers and executives, onto the tools'],
+  ['construction-delay/case-study/','Read the case study']],
+ ['j-bba','Jul 2018 – Jul 2021','Bachelor of Business Administration','Devi Ahilya University',[],null]
+];
+$('jobs').innerHTML = JOBS.map(([id,d,t,o,b,cs])=>`<div class="job" id="${id}"><div><div class="k">${d}</div><h3>${t}</h3><div class="org">${o}</div></div><div>${b.length?`<ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${cs?`<a class="cs" href="${cs[0]}">${cs[1]} →</a>`:''}</div></div>`).join('');
+
+/* skills */
+$('skg').innerHTML = [
+ ['Data engineering',['Python','SQL','ETL / ELT pipelines','Data warehousing','Data validation','pandas','NumPy']],
+ ['Cloud',['Google Cloud: BigQuery, Cloud Run, Cloud Scheduler, Cloud Storage','Microsoft Azure: Data Lake, Azure SQL','Docker']],
+ ['Analytics and BI',['Power BI','Dashboards','Shiny for Python','Excel','A/B testing','Exploratory analysis']],
+ ['Applied AI and ML',['LLM document parsing','Claude API','RAG','LangGraph','LangChain','XGBoost','scikit-learn']],
+ ['Working with people',['Requirements discovery','Client liaison','Stakeholder interviews','Team leadership','User training']],
+ ['Delivery',['FastAPI','Streamlit','Git and GitHub','APIs','Documentation']]
+].map(([h,s])=>`<div class="card"><h4>${h}</h4><div class="chips">${s.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+}
+</script>
 </body>
 </html>
