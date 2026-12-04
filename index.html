@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shubh Vaishnav · Data, Analytics and Applied AI</title>
-<meta name="description" content="Portfolio of Shubh Vaishnav: cloud data pipelines, dashboards and applied AI. Case studies from Purdue Softball, the Purdue Research Foundation and Alliant Infotech, plus projects in multi-agent optimization, LLM chatbots and machine learning.">
+<meta name="description" content="Portfolio of Shubh Vaishnav: cloud data pipelines, dashboards and applied AI. Case studies from Purdue Softball, the Purdue Research Foundation, Alliant Infotech and a job-market data pipeline, plus projects in multi-agent optimization, LLM chatbots and machine learning.">
 <link rel="canonical" href="https://vaishnavshubh.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shubh Vaishnav">
 <meta property="og:title" content="Shubh Vaishnav · Data, Analytics and Applied AI">
-<meta property="og:description" content="Cloud data pipelines, dashboards and applied AI, with case studies from sports analytics, investment analytics and construction.">
+<meta property="og:description" content="Cloud data pipelines, dashboards and applied AI, with case studies from sports analytics, investment analytics, construction and job-market data.">
 <meta property="og:url" content="https://vaishnavshubh.github.io/">
 <meta property="og:image" content="https://vaishnavshubh.github.io/images/thumbnails/portfolio.png">
 <meta property="og:image:width" content="2400">
@@ -185,12 +185,12 @@ li{margin:4px 0;max-width:72ch}
 </div></section>
 
 <section class="sheet band" id="cases"><div class="wrap">
- <div class="shead"><span class="sno">02</span><div><h2>Case studies: three projects, start to finish</h2><p>Each one walks through the problem, how it works, the architecture and the results, with the parts I built marked.</p></div></div>
+ <div class="shead"><span class="sno">02</span><div><h2>Case studies: four projects, start to finish</h2><p>Each one walks through the problem, how it works, the architecture and the results, with the parts I built marked.</p></div></div>
  <div class="cases" id="caselist"></div>
 </div></section>
 
 <section class="sheet band" id="projects"><div class="wrap">
- <div class="shead"><span class="sno">03</span><div><h2>More projects</h2><p>Smaller builds in multi-agent systems, data engineering, LLM applications and machine learning.</p></div></div>
+ <div class="shead"><span class="sno">03</span><div><h2>More projects</h2><p>Smaller builds in multi-agent systems, LLM applications and machine learning.</p></div></div>
  <div class="proj" id="projlist"></div>
 </div></section>
 
@@ -248,7 +248,11 @@ const CASES = [
  ['construction-delay/case-study/','Construction · Alliant Infotech','Predicting construction delays three weeks before they happen',
   'A construction company kept finishing projects late and found out too late to act. As the business analyst, I joined schedule, weather, crew and subcontractor data into one warehouse and built an early-warning model and Power BI dashboard for weekly planning. The case study recreates it end to end on synthetic data.',
   [['15%','fewer project delays'],['~$350K','saved for the client each year'],['3 weeks','of warning before a slip']],
-  ['SQL','Python','Power BI','GCP','Machine learning']]
+  ['SQL','Python','Power BI','GCP','Machine learning']],
+ ['job-market-pipeline/','Data engineering · Applied AI · Personal project','Job-market data pipeline: 2,900+ hiring boards, scored by AI',
+  'Entry-level analytics roles are spread over thousands of company career pages, and most keyword matches are wrong once you read them. I built Cloud Run jobs that find hiring boards in the Common Crawl index, scrape them four times a day, filter with tested rules, join 740,000+ public employer records in BigQuery, and have Gemini score each new posting against my experience and skills, with its reasons and red flags.',
+  [['2,900+','hiring boards scraped 4× a day'],['740k+','public employer records joined'],['~$0.004','per posting scored by Gemini']],
+  ['GCP','Cloud Run','BigQuery','Python','Gemini','Common Crawl']]
 ];
 $('caselist').innerHTML = CASES.map(([u,k,h,p,n,c])=>`<a class="case" href="${u}"><div class="body"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div><span class="go">Read the case study →</span></div><div class="nums">${n.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div></a>`).join('');
 
@@ -258,10 +262,6 @@ const PROJ = [
   'A factory twin shows which stations are overloaded but not what to do about it. I built the decision layer: three LangGraph agents read the twin, flag stations over a utilization threshold and propose concrete moves, such as rebalancing work, staging kits and reallocating mobile robots, served as an API and web UI on Cloud Run.',
   ['Python','LangGraph','FastAPI','Docker','Cloud Run'],
   [['Live demo','https://smart-factory-optimizer-655208899943.us-central1.run.app/'],['Code','https://github.com/vaishnavshubh/twin_factory_optimizer']]],
- ['Data engineering','Automated job-market data pipeline',
-  'A scheduled Cloud Run job that pulls postings from public applicant-tracking-system APIs (Greenhouse, Lever, Ashby, Workday) several times a day, filters and de-duplicates them into Google Sheets, mirrors them to BigQuery, scores new postings with Gemini, logs failing sources for review and emails a digest when something new arrives.',
-  ['Python','Cloud Run','Cloud Scheduler','BigQuery','Google Sheets API','Gemini'],
-  [['Case study','job-market-pipeline/']]],
  ['LLM application','FinLit: a financial-literacy chatbot',
   'A chatbot that walks early-career professionals through budgeting, credit, retirement accounts and student loans. It keeps the language model and the rules apart: one model call extracts facts from each message, plain code tracks the conversation\'s phases and checks the data, and retrieval grounds the final plan in curated material.',
   ['Python','LLM','RAG','LangChain','Streamlit'],
