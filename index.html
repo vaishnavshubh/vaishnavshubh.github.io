@@ -159,7 +159,7 @@ li{margin:4px 0;max-width:72ch}
     <div class="who"><b>Portfolio</b><a href="https://www.linkedin.com/in/shubh-vaishnav/">LinkedIn</a><a href="https://github.com/vaishnavshubh">GitHub</a><a href="mailto:shubh.vaishnav.sv@gmail.com">shubh.vaishnav.sv@gmail.com</a></div>
     <h1>Shubh Vaishnav <span>Data, analytics and applied AI</span></h1>
     <p>I build the whole path from a team's question to a tool they use every week: cloud data pipelines, warehouses, dashboards and AI that reads what people used to read by hand. 3.5 years as a client-facing business analyst, and an MS in Business Analytics and Information Management from Purdue.</p>
-    <div class="cta"><a class="btn solid" href="#cases">See the case studies</a><a class="btn" href="#contact">Get in touch</a></div>
+    <div class="cta"><a class="btn solid" href="#cases">See the case studies</a><a class="btn" href="certifications/">Certifications</a><a class="btn" href="#contact">Get in touch</a></div>
    </div>
   </div>
   <div class="route" aria-label="Career path">
@@ -233,7 +233,7 @@ $('stations').innerHTML = [
  ['j-prf','Data Science Researcher','Purdue Research Foundation · 2026',1]
 ].map(([id,b,s,n],i)=>`<a class="st${n?' now':''}" href="#${id}"><i>${i+1}</i><b>${b}</b><span>${s}</span></a>`).join('');
 
-$('nav').innerHTML = [['about','About'],['cases','Case studies'],['projects','Projects'],['experience','Experience'],['skills','Skills'],['contact','Contact']].map(([i,n])=>`<a href="#${i}">${n}</a>`).join('');
+$('nav').innerHTML = [['#about','About'],['#cases','Case studies'],['#projects','Projects'],['#experience','Experience'],['#skills','Skills'],['#contact','Contact']].map(([u,n])=>`<a href="${u}">${n}</a>`).join('');
 
 /* case studies: url, kicker, title, summary, [number, label] x3, chips */
 const CASES = [
