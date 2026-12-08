@@ -252,16 +252,16 @@ const CASES = [
  ['job-market-pipeline/','Data engineering · Applied AI · Personal project','Job-market data pipeline: 2,900+ hiring boards, scored by AI',
   'Entry-level analytics roles are spread over thousands of company career pages, and most keyword matches are wrong once you read them. I built Cloud Run jobs that find hiring boards in the Common Crawl index, scrape them four times a day, filter with tested rules, join 740,000+ public employer records in BigQuery, and have Gemini score each new posting against my experience and skills, with its reasons and red flags.',
   [['2,900+','hiring boards scraped 4× a day'],['740k+','public employer records joined'],['~$0.004','per posting scored by Gemini']],
-  ['GCP','Cloud Run','BigQuery','Python','Gemini','Common Crawl']],
- ['federal-rto-retention-study/','People analytics · Causal inference · Public data','Did ending remote work push federal employees out?',
-  'The 2025 federal return-to-office memo hit agencies very unevenly, in a year full of buyouts and layoffs. I built a difference-in-differences study on public OPM data for 253 sub-agencies, split every exit by type and stress-tested the result. Hard-hit agencies lost more people, but through the deferred resignation offer, not ordinary quits.',
-  [['2.6×','deferred-resignation rate in hard-hit agencies'],['253','federal sub-agencies compared'],['1.1M','survey answers modelled']],
-  ['Python','SQL','DuckDB','Causal inference','Tableau']]
+  ['GCP','Cloud Run','BigQuery','Python','Gemini','Common Crawl']]
 ];
 $('caselist').innerHTML = CASES.map(([u,k,h,p,n,c])=>`<a class="case" href="${u}"><div class="body"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div><span class="go">Read the case study →</span></div><div class="nums">${n.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div></a>`).join('');
 
 /* projects: kicker, title, text, chips, [[label,url]] */
 const PROJ = [
+ ['People analytics · Causal inference','Did ending remote work push federal employees out?',
+  'The 2025 federal return-to-office memo hit agencies very unevenly, in a year full of buyouts and layoffs. I built a difference-in-differences study on public OPM data for 253 sub-agencies, split every exit by type and stress-tested the result. Hard-hit agencies lost more people, mostly through the deferred resignation offer rather than ordinary quits.',
+  ['Python','SQL','DuckDB','Causal inference','Tableau'],
+  [['Case study','federal-rto-retention-study/'],['Code','https://github.com/vaishnavshubh/federal-rto-retention-study']]],
  ['Multi-agent systems','Smart Factory Digital Twin Optimizer',
   'A factory twin shows which stations are overloaded but not what to do about it. I built the decision layer: three LangGraph agents read the twin, flag stations over a utilization threshold and propose concrete moves, such as rebalancing work, staging kits and reallocating mobile robots, served as an API and web UI on Cloud Run.',
   ['Python','LangGraph','FastAPI','Docker','Cloud Run'],
