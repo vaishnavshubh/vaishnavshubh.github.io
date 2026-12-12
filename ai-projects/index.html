@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Projects · Shubh Vaishnav</title>
+<meta name="description" content="AI projects by Shubh Vaishnav: multi-agent systems and LLM applications, including a LangGraph factory optimizer and a financial-literacy chatbot, with live demos and code.">
+<link rel="canonical" href="https://vaishnavshubh.github.io/ai-projects/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shubh Vaishnav">
+<meta property="og:title" content="AI Projects · Shubh Vaishnav">
+<meta property="og:description" content="Multi-agent systems and LLM applications, with live demos and code.">
+<meta property="og:url" content="https://vaishnavshubh.github.io/ai-projects/">
+<meta property="og:image" content="https://vaishnavshubh.github.io/images/thumbnails/portfolio.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1254">
+<meta property="og:image:alt" content="Shubh Vaishnav: AI projects">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/jpeg" href="../images/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a short page of AI builds a recruiter can click into: what it does, what it's built with, try it
+   IDEA the homepage ledger: black field, old-gold rules, numbered sheets
+   COLOUR same tokens as the homepage (Boilermaker gold on black / white)
+   TYPE Archivo + Inter
+   LAYOUT title block; one numbered sheet of project cards, two across; stacks under 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f11);--ink:light-dark(#121316,#ecebe6);--mute:light-dark(#555960,#a4a7ae);--rule:light-dark(#dedcd4,#2c2d31);--panel:light-dark(#f6f4ee,#16171a);--field:#0b0b0c;--fieldink:#ece3cf;--chalk:rgba(207,185,145,.16);--gold:#cfb991;--rush:#daaa00;--acc:light-dark(#8e6f3e,#ddb945)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;text-wrap:balance}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--acc)}
+a:focus-visible{outline:3px solid var(--rush);outline-offset:2px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* hero */
+.hero{background:var(--field);color:var(--fieldink);background-image:linear-gradient(var(--chalk) 1px,transparent 1px),linear-gradient(90deg,var(--chalk) 1px,transparent 1px);background-size:32px 32px;border-bottom:6px solid var(--gold)}
+.tb{border:2px solid rgba(207,185,145,.6);padding:22px}
+.who{font-size:15px;color:#d9d3c3;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.who b{color:#fff;font-weight:600}
+.who a{color:var(--gold)}
+.tb h1{font-size:clamp(34px,5vw,58px);font-weight:800;color:#fff;text-wrap:balance}
+.tb p{color:#d9d3c3;margin:14px 0 0;font-size:17px}
+@media(max-width:760px){.tb{padding:16px}}
+
+/* sheets */
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);white-space:nowrap;overflow-x:auto}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel)}
+@media(max-width:900px){.nav{position:static}}
+.sheet{border-top:1px solid var(--rule)}
+.sheet:nth-of-type(even){background:var(--panel)}
+.shead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-bottom:18px}
+.sno{font:800 15px/1 Archivo,sans-serif;color:var(--gold);background:#111;padding:10px 12px;border-radius:4px;white-space:nowrap}
+.shead p{margin:8px 0 0;color:var(--mute)}
+
+/* project cards: same as the homepage */
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
+.card{display:grid;gap:10px;align-content:start;background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--gold);border-radius:8px;padding:16px}
+.card .k{font:600 12.5px Inter,sans-serif;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font:700 17px Archivo,sans-serif;letter-spacing:0}
+.card p{font-size:15px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--rule);background:var(--bg);border-radius:14px;padding:3px 10px;font-size:13px}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;font-weight:600}
+.ptr{margin:28px 0 0;font-size:15px;color:var(--mute)}
+
+/* footer */
+.foot{background:var(--field);color:#d9d3c3;border-top:6px solid var(--gold)}
+.foot a{color:var(--gold)}
+.foot h2{color:#fff}
+.foot p{max-width:60ch}
+.contact{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;font-size:16px}
+</style>
+</head>
+<body>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div class="tb">
+   <div class="who"><b>Shubh Vaishnav</b><a href="../">Portfolio</a><a href="https://www.linkedin.com/in/shubh-vaishnav/">LinkedIn</a><a href="https://github.com/vaishnavshubh">GitHub</a><a href="mailto:shubh.vaishnav.sv@gmail.com">shubh.vaishnav.sv@gmail.com</a></div>
+   <h1>AI Projects</h1>
+   <p>Multi-agent systems and LLM applications I've built, with live demos you can try and the code behind them.</p>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="scroll"><a href="../">← Portfolio</a><a href="#agents">Multi-agent and LLM applications</a><a href="#contact">Contact</a></div></nav>
+
+<section class="sheet band" id="agents"><div class="wrap">
+ <div class="shead"><span class="sno">01</span><div><h2>Multi-agent systems and LLM applications</h2><p>Agents that turn data into decisions, and chatbots that keep the language model and the rules apart.</p></div></div>
+ <div class="proj" id="projlist"></div>
+ <p class="ptr">More analytics and data engineering work is on the <a href="../#projects">portfolio homepage</a>.</p>
+</div></section>
+
+<footer class="foot band" id="contact"><div class="wrap">
+ <h2 style="margin-bottom:18px">Let's talk</h2>
+ <p>The quickest way to reach me is email or LinkedIn.</p>
+ <div class="contact">
+  <a href="mailto:shubh.vaishnav.sv@gmail.com">shubh.vaishnav.sv@gmail.com</a>
+  <a href="https://www.linkedin.com/in/shubh-vaishnav/">LinkedIn</a>
+  <a href="https://github.com/vaishnavshubh">GitHub</a>
+  <a href="https://calendar.app.google/M8kzPVZa2xcadzhq6">Book a meeting</a>
+  <a href="../">Portfolio</a>
+ </div>
+ <p style="margin-top:22px;font-size:14px;color:#bdb6a4;max-width:none">© <span id="yr">2026</span> Shubh Vaishnav.</p>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+$('yr').textContent = new Date().getFullYear();
+
+/* projects: kicker, title, text, chips, [[label,url]]. Add new AI projects to this list. */
+const PROJ = [
+ ['Multi-agent systems','Smart Factory Digital Twin Optimizer',
+  'A factory twin shows which stations are overloaded but not what to do about it. I built the decision layer: three LangGraph agents read the twin, flag stations over a utilization threshold and propose concrete moves, such as rebalancing work, staging kits and reallocating mobile robots, served as an API and web UI on Cloud Run.',
+  ['Python','LangGraph','FastAPI','Docker','Cloud Run'],
+  [['Live demo','https://smart-factory-optimizer-655208899943.us-central1.run.app/'],['Code','https://github.com/vaishnavshubh/twin_factory_optimizer']]],
+ ['LLM application','FinLit: a financial-literacy chatbot',
+  'A chatbot that walks early-career professionals through budgeting, credit, retirement accounts and student loans. It keeps the language model and the rules apart: one model call extracts facts from each message, plain code tracks the conversation\'s phases and checks the data, and retrieval grounds the final plan in curated material.',
+  ['Python','LLM','RAG','LangChain','Streamlit'],
+  [['Live demo','https://finlitchatbot.streamlit.app'],['Code','https://github.com/vaishnavshubh/chatbot']]]
+];
+$('projlist').innerHTML = PROJ.map(([k,h,p,c,l])=>`<article class="card"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p><div class="chips">${c.map(x=>`<span>${x}</span>`).join('')}</div>${l.length?`<div class="links">${l.map(([t,u])=>`<a href="${u}">${t} →</a>`).join('')}</div>`:''}</article>`).join('');
+}
+</script>
+</body>
+</html>

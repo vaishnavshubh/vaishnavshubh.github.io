@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shubh Vaishnav · Data, Analytics and Applied AI</title>
-<meta name="description" content="Portfolio of Shubh Vaishnav: cloud data pipelines, dashboards and applied AI. Case studies from Purdue Softball, the Purdue Research Foundation and Alliant Infotech, plus projects in data engineering, multi-agent optimization, LLM chatbots and machine learning.">
+<meta name="description" content="Portfolio of Shubh Vaishnav: cloud data pipelines, dashboards and applied AI. Featured professional projects from Purdue Softball, the Purdue Research Foundation and Alliant Infotech, personal analytics projects, and a page of multi-agent and LLM applications.">
 <link rel="canonical" href="https://vaishnavshubh.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shubh Vaishnav">
@@ -124,6 +124,13 @@ li{margin:4px 0;max-width:72ch}
 .proj .card h4{margin:0}
 .links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;font-weight:600}
 
+.aicta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;padding:18px 22px;border-radius:8px;text-decoration:none;background:var(--field);color:var(--fieldink);border:2px solid var(--gold);background-image:linear-gradient(var(--chalk) 1px,transparent 1px),linear-gradient(90deg,var(--chalk) 1px,transparent 1px);background-size:24px 24px;transition:border-color .2s,transform .2s}
+.aicta b{display:block;font:800 clamp(19px,2vw,23px)/1.2 Archivo,sans-serif;color:var(--gold)}
+.aicta span span{font-size:15px;color:#d9d3c3}
+.aicta i{font:800 28px/1 Archivo,sans-serif;font-style:normal;color:var(--gold);transition:transform .2s}
+.aicta:hover,.aicta:focus-visible{border-color:var(--rush);transform:translateY(-2px)}
+.aicta:hover i{transform:translateX(4px)}
+
 /* experience */
 .job{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px 32px;padding:20px 0;border-bottom:1px solid var(--rule)}
 .job:last-child{border-bottom:0}
@@ -159,7 +166,7 @@ li{margin:4px 0;max-width:72ch}
     <div class="who"><b>Portfolio</b><a href="https://www.linkedin.com/in/shubh-vaishnav/">LinkedIn</a><a href="https://github.com/vaishnavshubh">GitHub</a><a href="mailto:shubh.vaishnav.sv@gmail.com">shubh.vaishnav.sv@gmail.com</a></div>
     <h1>Shubh Vaishnav <span>Data, analytics and applied AI</span></h1>
     <p>I build the whole path from a team's question to a tool they use every week: cloud data pipelines, warehouses, dashboards and AI that reads what people used to read by hand. 3.5 years as a client-facing business analyst, and an MS in Business Analytics and Information Management from Purdue.</p>
-    <div class="cta"><a class="btn solid" href="#cases">See the case studies</a><a class="btn" href="certifications/">Certifications</a><a class="btn" href="#contact">Get in touch</a></div>
+    <div class="cta"><a class="btn solid" href="#cases">See featured projects</a><a class="btn" href="certifications/">Certifications</a><a class="btn" href="#contact">Get in touch</a></div>
    </div>
   </div>
   <div class="route" aria-label="Career path">
@@ -185,13 +192,14 @@ li{margin:4px 0;max-width:72ch}
 </div></section>
 
 <section class="sheet band" id="cases"><div class="wrap">
- <div class="shead"><span class="sno">02</span><div><h2>Case studies: three projects, start to finish</h2><p>Each one walks through the problem, how it works, the architecture and the results, with the parts I built marked.</p></div></div>
+ <div class="shead"><span class="sno">02</span><div><h2>Featured Professional Projects</h2><p>Each one walks through the problem, how it works, the architecture and the results, with the parts I built marked.</p></div></div>
  <div class="cases" id="caselist"></div>
 </div></section>
 
 <section class="sheet band" id="projects"><div class="wrap">
- <div class="shead"><span class="sno">03</span><div><h2>More projects</h2><p>Smaller builds in multi-agent systems, LLM applications and machine learning.</p></div></div>
+ <div class="shead"><span class="sno">03</span><div><h2>Featured Analytics Projects (Personal)</h2><p>Analytics projects I took on myself, from causal inference and credit risk to data engineering and machine learning.</p></div></div>
  <div class="proj" id="projlist"></div>
+ <a class="aicta" href="ai-projects/"><span><b>See what I've been building with AI</b><span>Multi-agent systems and LLM applications, with live demos and code.</span></span><i aria-hidden="true">→</i></a>
 </div></section>
 
 <section class="sheet band" id="experience"><div class="wrap">
@@ -206,7 +214,7 @@ li{margin:4px 0;max-width:72ch}
 
 <footer class="foot band" id="contact"><div class="wrap">
  <h2 style="margin-bottom:18px">Let's talk</h2>
- <p>The quickest way to reach me is email or LinkedIn. If you'd like to talk through one of the case studies, book a time below.</p>
+ <p>The quickest way to reach me is email or LinkedIn. If you'd like to talk through one of my projects, book a time below.</p>
  <div class="contact">
   <a href="mailto:shubh.vaishnav.sv@gmail.com">shubh.vaishnav.sv@gmail.com</a>
   <a href="https://www.linkedin.com/in/shubh-vaishnav/">LinkedIn</a>
@@ -233,7 +241,7 @@ $('stations').innerHTML = [
  ['j-prf','Data Science Researcher','Purdue Research Foundation · 2026',1]
 ].map(([id,b,s,n],i)=>`<a class="st${n?' now':''}" href="#${id}"><i>${i+1}</i><b>${b}</b><span>${s}</span></a>`).join('');
 
-$('nav').innerHTML = [['#about','About'],['#cases','Case studies'],['#projects','Projects'],['#experience','Experience'],['#skills','Skills'],['#contact','Contact']].map(([u,n])=>`<a href="${u}">${n}</a>`).join('');
+$('nav').innerHTML = [['#about','About'],['#cases','Professional projects'],['#projects','Analytics projects'],['ai-projects/','AI projects'],['#experience','Experience'],['#skills','Skills'],['#contact','Contact']].map(([u,n])=>`<a href="${u}">${n}</a>`).join('');
 
 /* case studies: url, kicker, title, summary, [number, label] x3, chips */
 const CASES = [
@@ -254,10 +262,6 @@ $('caselist').innerHTML = CASES.map(([u,k,h,p,n,c])=>`<a class="case" href="${u}
 
 /* projects: kicker, title, text, chips, [[label,url]] */
 const PROJ = [
- ['Data engineering · Applied AI','Job-market data pipeline: 2,900+ hiring boards, scored by AI',
-  'Entry-level analytics roles are spread over thousands of company career pages, and most keyword matches are wrong once you read them. I built Cloud Run jobs that find hiring boards in the Common Crawl index, scrape them four times a day, filter with tested rules, join 740,000+ public employer records in BigQuery, and have Gemini score each new posting against my experience and skills, with its reasons and red flags.',
-  ['GCP','Cloud Run','BigQuery','Python','Gemini','Common Crawl'],
-  [['Case study','job-market-pipeline/']]],
  ['People analytics · Causal inference','Did ending remote work push federal employees out?',
   'The 2025 federal return-to-office memo hit agencies very unevenly, in a year full of buyouts and layoffs. I built a difference-in-differences study on public OPM data for 253 sub-agencies, split every exit by type and stress-tested the result. Hard-hit agencies lost more people, mostly through the deferred resignation offer rather than ordinary quits.',
   ['Python','SQL','DuckDB','Causal inference','Tableau'],
@@ -270,14 +274,10 @@ const PROJ = [
   'I built a simple and a complex model on 1.17 million real SBA loans, then reviewed them the way a credit officer and a model validator would: out-of-time tests, calibration, stability, segments and the Fed 2026 severe recession scenario. Both rank risk but predict about 3x too many defaults on newer loans. The verdict: approve the complex model for 7(a) loans once recalibrated and monitored, and reject it for 504 loans.',
   ['Python','SQL','BigQuery','LightGBM','Power BI'],
   [['Case study','sba-credit-model-review/'],['Dashboard','sba-credit-model-review/#dashboard'],['Code','https://github.com/vaishnavshubh/sba-credit-model-review']]],
- ['Multi-agent systems','Smart Factory Digital Twin Optimizer',
-  'A factory twin shows which stations are overloaded but not what to do about it. I built the decision layer: three LangGraph agents read the twin, flag stations over a utilization threshold and propose concrete moves, such as rebalancing work, staging kits and reallocating mobile robots, served as an API and web UI on Cloud Run.',
-  ['Python','LangGraph','FastAPI','Docker','Cloud Run'],
-  [['Live demo','https://smart-factory-optimizer-655208899943.us-central1.run.app/'],['Code','https://github.com/vaishnavshubh/twin_factory_optimizer']]],
- ['LLM application','FinLit: a financial-literacy chatbot',
-  'A chatbot that walks early-career professionals through budgeting, credit, retirement accounts and student loans. It keeps the language model and the rules apart: one model call extracts facts from each message, plain code tracks the conversation\'s phases and checks the data, and retrieval grounds the final plan in curated material.',
-  ['Python','LLM','RAG','LangChain','Streamlit'],
-  [['Live demo','https://finlitchatbot.streamlit.app'],['Code','https://github.com/vaishnavshubh/chatbot']]],
+ ['Data engineering · Applied AI','Job-market data pipeline: 2,900+ hiring boards, scored by AI',
+  'Entry-level analytics roles are spread over thousands of company career pages, and most keyword matches are wrong once you read them. I built Cloud Run jobs that find hiring boards in the Common Crawl index, scrape them four times a day, filter with tested rules, join 740,000+ public employer records in BigQuery, and have Gemini score each new posting against my experience and skills, with its reasons and red flags.',
+  ['GCP','Cloud Run','BigQuery','Python','Gemini','Common Crawl'],
+  [['Case study','job-market-pipeline/']]],
  ['Machine learning','Bankruptcy risk model',
   'A model that scores how likely a company is to go bankrupt from its financial ratios, on a heavily imbalanced dataset. Compared several models and tuned an XGBoost classifier, reaching a mean AUC of 0.907 and finishing 3rd of 53 teams.',
   ['Python','XGBoost','scikit-learn','pandas'],
