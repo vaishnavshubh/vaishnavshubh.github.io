@@ -311,12 +311,12 @@ $('jobs').innerHTML = JOBS.map(([id,d,t,o,b,cs])=>`<div class="job" id="${id}"><
 
 /* skills */
 $('skg').innerHTML = [
- ['Data engineering',['Python','SQL','ETL / ELT pipelines','Data warehousing','Data validation','pandas','NumPy']],
- ['Cloud',['Google Cloud: BigQuery, Cloud Run, Cloud Scheduler, Cloud Storage','Microsoft Azure: Data Lake, Azure SQL','Docker']],
- ['Analytics and BI',['Power BI','Dashboards','Shiny for Python','Excel','A/B testing','Exploratory analysis']],
- ['Applied AI and ML',['LLM document parsing','Claude API','RAG','LangGraph','LangChain','XGBoost','scikit-learn']],
- ['Working with people',['Requirements discovery','Client liaison','Stakeholder interviews','Team leadership','User training']],
- ['Delivery',['FastAPI','Streamlit','Git and GitHub','APIs','Documentation']]
+ ['Data engineering',['Python','SQL','dbt','ETL / ELT pipelines','Data warehousing','DuckDB','Web scraping','APIs','Data validation','pytest','pandas','NumPy']],
+ ['Cloud and deployment',['Google Cloud: BigQuery, Cloud Run, Cloud Scheduler, Cloud Storage','Microsoft Azure: Data Lake, Azure SQL','Docker','GitHub Actions','FastAPI','Streamlit','Git and GitHub']],
+ ['Analytics and BI',['Power BI and DAX','Tableau','Looker Studio','Shiny for Python','Excel','Dashboards','Exploratory analysis','A/B testing']],
+ ['Statistics and modeling',['Causal inference: difference-in-differences, event studies','Regression','statsmodels','Forecasting','Clustering','Model validation: calibration, stability, Gini','Stress testing','SHAP']],
+ ['Applied AI and ML',['LLM document parsing','Claude API','Gemini','RAG','Multi-agent systems','LangGraph','LangChain','LightGBM','XGBoost','scikit-learn']],
+ ['Working with people',['Requirements discovery','Client liaison','Stakeholder interviews','Team leadership','User training','Documentation']]
 ].map(([h,s])=>`<div class="card"><h4>${h}</h4><div class="chips">${s.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 }
 </script>
